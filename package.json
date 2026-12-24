@@ -1,12 +1,12 @@
 {
   "name": "@untitledfinancial/dpx-mcp",
-  "version": "2.4.2",
+  "version": "2.6.1",
   "mcpName": "io.github.untitledfinancial/dpx",
-  "description": "AI-native intelligence oracle and institutional settlement rail — MCP server for AI agents. 10+ layer Stability Oracle (climate, macro, FX, ESG, supply chain, earth systems) + x402 pay-per-call intelligence API + cross-border settlement at 1.385% all-in via Base mainnet. 13 tools: macro briefing, ESG scoring, quote, settle, oracle status, competitor comparison, investment memo, and more.",
+  "description": "Settlement rail native to AI agents — 89 MCP tools for cross-border and domestic settlement, fee quoting, ESG scoring, SFDR/AML/KYA compliance screening, macro and climate intelligence, compute-procurement intelligence, agent-to-agent invoicing, delegated spend policy, and Mercury/Ramp banking integrations. No API key required for the core settlement toolset. Works with Claude Desktop and Cursor.",
   "main": "index.js",
   "type": "module",
   "bin": {
-    "dpx-mcp": "./index.js"
+    "dpx-mcp": "index.js"
   },
   "scripts": {
     "start": "node index.js",
@@ -26,7 +26,7 @@
     "stablecoin",
     "ai-agent"
   ],
-  "author": "Untitled Financial <case@untitledfinancial.com>",
+  "author": "Untitled_ LuxPerpetua Technologies, Inc. <case@untitledfinancial.com>",
   "license": "MIT",
   "homepage": "https://mcp.untitledfinancial.com",
   "dependencies": {
