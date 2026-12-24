@@ -1,0 +1,53 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      STABILITY_ORACLE_URL:
+        type: string
+        description: "Override the Stability Oracle URL (default: https://stability.untitledfinancial.com)"
+      SETTLEMENT_AGENT_URL:
+        type: string
+        description: "Override the Settlement Agent URL (default: https://agent.untitledfinancial.com)"
+      INTELLIGENCE_URL:
+        type: string
+        description: "Override the Intelligence API URL (default: https://intelligence.untitledfinancial.com)"
+      ESG_SERVICE_URL:
+        type: string
+        description: "Override the ESG Oracle URL (default: https://esg.untitledfinancial.com)"
+      GOVERNANCE_URL:
+        type: string
+        description: "Override the Governance Oracle URL (default: https://governance.untitledfinancial.com)"
+      COMPLIANCE_URL:
+        type: string
+        description: "Override the Compliance Oracle URL (default: https://compliance.untitledfinancial.com)"
+      FORECAST_URL:
+        type: string
+        description: "Override the Climate Forecast API URL (default: https://forecast.untitledfinancial.com)"
+      INTEGRATION_URL:
+        type: string
+        description: "Override the Integration API URL (default: https://integration.untitledfinancial.com)"
+      POLICY_URL:
+        type: string
+        description: "Override the Policy Engine URL (default: https://policy.untitledfinancial.com)"
+      COMPUTE_URL:
+        type: string
+        description: "Override the Compute Routing API URL (default: https://compute.untitledfinancial.com)"
+      SANDBOX_MODE:
+        type: string
+        description: "Set to 'false' for live on-chain settlement (default: true)"
+      INTELLIGENCE_API_KEY:
+        type: string
+        description: "API key for gated intelligence endpoints (macro/climate signal tools). Optional."
+      RAPIDAPI_KEY:
+        type: string
+        description: "Alternative to INTELLIGENCE_API_KEY via RapidAPI. Optional."
+    additionalProperties: false
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@untitledfinancial/dpx-mcp"],
+      env: Object.fromEntries(
+        Object.entries(config).filter(([_, v]) => v !== undefined && v !== "")
+      )
+    })

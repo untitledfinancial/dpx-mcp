@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.untitledfinancial/dpx",
-  "title": "DPX ‚Äî Institutional Cross-Border Settlement",
-  "description": "AI-native intelligence oracle and institutional settlement rail. 10+ layer Stability Oracle (climate, macro, FX, ESG, supply chain, earth systems) with x402 pay-per-call data API. Cross-border settlement at 1.385% all-in via Base mainnet. GENIUS Act + MiCA + Basel III compliant.",
-  "version": "2.4.2",
+  "title": "DPX — Financial Action Layer for AI Agents",
+  "description": "The financial action layer for AI agents — 89 tools for autonomous cross-border and domestic settlement, ESG scoring, SFDR/AML/KYA compliance screening, macro and climate intelligence, compute-procurement intelligence, agent-to-agent invoicing, delegated spend authorization, and Mercury/Ramp banking integrations. No API key required for the core toolset. Works with Claude Desktop and Cursor.",
+  "version": "2.6.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@untitledfinancial/dpx-mcp",
-      "version": "2.4.1",
+      "version": "2.6.0",
       "transport": {
         "type": "stdio"
       },
@@ -26,12 +26,57 @@
         },
         {
           "name": "INTELLIGENCE_URL",
-          "description": "Override the Intelligence API URL (default: https://api.untitledfinancial.com/intelligence)",
+          "description": "Override the Intelligence API URL (default: https://intelligence.untitledfinancial.com)",
+          "required": false
+        },
+        {
+          "name": "ESG_SERVICE_URL",
+          "description": "Override the ESG Oracle URL (default: https://esg.untitledfinancial.com)",
+          "required": false
+        },
+        {
+          "name": "GOVERNANCE_URL",
+          "description": "Override the Governance Oracle URL (default: https://governance.untitledfinancial.com)",
+          "required": false
+        },
+        {
+          "name": "COMPLIANCE_URL",
+          "description": "Override the Compliance Oracle URL (default: https://compliance.untitledfinancial.com)",
+          "required": false
+        },
+        {
+          "name": "FORECAST_URL",
+          "description": "Override the Climate Forecast API URL (default: https://forecast.untitledfinancial.com)",
+          "required": false
+        },
+        {
+          "name": "INTEGRATION_URL",
+          "description": "Override the Integration API URL (default: https://integration.untitledfinancial.com)",
+          "required": false
+        },
+        {
+          "name": "POLICY_URL",
+          "description": "Override the Policy Engine URL (default: https://policy.untitledfinancial.com)",
+          "required": false
+        },
+        {
+          "name": "COMPUTE_URL",
+          "description": "Override the Compute Routing API URL (default: https://compute.untitledfinancial.com)",
           "required": false
         },
         {
           "name": "SANDBOX_MODE",
           "description": "Set to 'false' for live on-chain settlement (default: true)",
+          "required": false
+        },
+        {
+          "name": "INTELLIGENCE_API_KEY",
+          "description": "API key for gated intelligence endpoints (macro/climate signal tools). Optional — those tools return payment_required if unset.",
+          "required": false
+        },
+        {
+          "name": "RAPIDAPI_KEY",
+          "description": "Alternative to INTELLIGENCE_API_KEY for gated intelligence endpoints via RapidAPI.",
           "required": false
         }
       ]
